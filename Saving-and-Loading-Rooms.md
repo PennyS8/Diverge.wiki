@@ -26,11 +26,9 @@ This function takes in an ID as well. It then checks to see if a file exists wit
 **NOTE: This function doesn't need to be used anywhere else besides the location it is being called now.** The final function is used to delete all of the temporarily saved files. It checks to see if the 'temp' folder exists, opening it if so. It then goes through and deletes every file inside of the temp folder before deleting the folder itself. We cannot use the built-in DirAccess to delete folders that hold files within them which is why we need to delete all of the save files before deleting the folder. If there are any questions on this function let me know, since it isn't necessary I didn't put too much explanation into it.
 
 # Saving an Object
-In order to save an object, there are two steps you must take. First, you need to create an 'on_save_game' function in the object. 
+In order to save an object, there are two steps you must take. First, you need to create an 'on_save_game' function in the object. This function will create a new instance of SavedData and assign any of the variables that you want to save to the variables in the SavedData class. Although I already stated it above in the 'SavedData' section, I will note that the scene_path and the position **must** be saved for future loading of the object. Outside of that, you can include or exclude any variables that you want! 
 
 ![SaveFunction](https://github.com/user-attachments/assets/61490b51-d6f4-4cb5-9639-c69bc0df5ca6)
-
-This function will create a new instance of SavedData and assign any of the variables that you want to save to the variables in the SavedData class. Although I already stated it above in the 'SavedData' section, I will note that the scene_path and the position **must** be saved for future loading of the object. Outside of that, you can include or exclude any variables that you want! 
 
 The second step is to add the object to the saved_data group. This allows the save and load functions in SaveAndLoad to call the functions that are being created within an object by searching for nodes in the scene with that group. This step is important as none of the save or load functions will be called if this group isn't given to the object.
 
