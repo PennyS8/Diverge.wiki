@@ -26,20 +26,24 @@ This function takes in an ID as well. It then checks to see if a file exists wit
 **NOTE: This function doesn't need to be used anywhere else besides the location it is being called now.** The final function is used to delete all of the temporarily saved files. It checks to see if the 'temp' folder exists, opening it if so. It then goes through and deletes every file inside of the temp folder before deleting the folder itself. We cannot use the built-in DirAccess to delete folders that hold files within them which is why we need to delete all of the save files before deleting the folder. If there are any questions on this function let me know, since it isn't necessary I didn't put too much explanation into it.
 
 # Saving an Object
-In order to save an object, you need to create an 'on_save_game' function in the object. 
+In order to save an object, there are two steps you must take. First, you need to create an 'on_save_game' function in the object. 
 
-- Insert image of save function - 
+![SaveFunction](https://github.com/user-attachments/assets/61490b51-d6f4-4cb5-9639-c69bc0df5ca6)
 
 This function will create a new instance of SavedData and assign any of the variables that you want to save to the variables in the SavedData class. Although I already stated it above in the 'SavedData' section, I will note that the scene_path and the position **must** be saved for future loading of the object. Outside of that, you can include or exclude any variables that you want! 
 
-# Loading an Object
-Loading an object has two parts to it unlike saving. The first is dealing with what happens **before** the object is loaded. This occurs in the 'on_before_load_game' function. This function shouldn't really need to change at all for each object. It essentially just removes the child (the object) from its parent and then queue frees it to prevent duplication with the next step. 
+The second step is to add the object to the saved_data group. This allows the save and load functions in SaveAndLoad to call the functions that are being created within an object by searching for nodes in the scene with that group. This step is important as none of the save or load functions will be called if this group isn't given to the object.
 
-- Insert image of before load function - 
+![SaveGroup](https://github.com/user-attachments/assets/2d3ef908-770b-4d91-a410-9f13b8745b63)
+
+# Loading an Object
+Loading an object has two parts as well. The first is dealing with what happens **before** the object is loaded. This occurs in the 'on_before_load_game' function. This function shouldn't really need to change at all for each object. It essentially just removes the child (the object) from its parent and then queue frees it to prevent duplication with the next step. 
+
+![BeforeLoadFunction](https://github.com/user-attachments/assets/6726dd46-cae7-42c8-a1da-1578cde5adff)
 
 The second part occurs in the 'on_load_game' function. This function is where you can set your local object variables back to what they were when the save occurred. The position global_posistion **must** be updated from the position saved, but other than that, all of the other variables are up to you! 
 
-- Insert image of on load function - 
+![LoadFunction](https://github.com/user-attachments/assets/d11abb0a-214e-4ecd-939d-6d671583a242)
 
 # Conclusion
 That should be everything that you need to add saving and loading to whatever object you are making! However, I also realize that I have been working on this for a while and understand it well which may mean some of the information provided is confusing or not clear. If that is the case, feel free to reach out and ask me to clarify, explain something, or just help get it set up! 
