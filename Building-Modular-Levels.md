@@ -1,8 +1,8 @@
 # Generic_level.tscn
-The generic_level is a scene with the sole purpose building upon for designing modular levels. Duplicate the generic_level.tscn scene and make all included resources unique. Then build off and edit to your imagination.
+The generic_level is a scene with the sole purpose building upon for designing modular levels. Duplicate the generic_level.tscn scene and "make unique" each CameraBoundry's "CollisionShape2D". Then build off and edit to your imagination.
 
 ### !!WARNING!!:
-When duplicating this scene to create your level, be certain that any resources in the scene are "make unique" before editing. Some resources included are the NavigationRegion2D's "NavigationPolygon", "TileSet" of each TileMapLayer, and each CameraBoundry's "CollisionShape2D". If you fail to heed this warning, I will smite you (you will corrupt the resources of the generic_level, making it no longer generic).
+When duplicating this scene to create your level, be sure to "make unique" each CameraBoundry's "CollisionShape2D" before editing. If you fail to heed this warning, I will smite you.
 
 # Template Breakdown
 
