@@ -4,8 +4,11 @@ generic_level.tscn is a scene with the sole purpose building upon for designing 
 ## !!WARNING!!:
 When duplicating this scene to create your level, be certain that any resources in the scene are "made unique" before editing. Some resources included are the NavigationRegion2D's "NavigationPolygon", "TileSet" of each TileMapLayer, and each CameraBoundry's "CollisionShape2D". If you fail to heed this warning, I will smite you (you will corrupt the resources of the generic_level, making it no longer generic).
 
-## Description and Breakdown of the Template
-This generic_level scene contains a TileMapLayer (BaseLayerVoid), a Marker2D (0), and two Node2D's (RoomA, RoomB). All Rooms contain the following nodes:
+# Description and Breakdown of the Template
+This generic_level scene contains a TileMapLayer (BaseLayerVoid), a Marker2D (0), and two Node2D's (RoomA, RoomB).
+
+# Rooms
+All Rooms contain the following nodes:
 
 ### "CameraBoundry":
 Contains an Area2D that encompasses the whole room, and 2 Marker2D's that define the camera's limit.
